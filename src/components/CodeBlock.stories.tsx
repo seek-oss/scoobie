@@ -61,6 +61,42 @@ export const Multi: Story = {
   },
 };
 
+export const MultiGrouped: Story = {
+  args: {
+    children: [
+      {
+        code: 'query {\n  version\n}\n',
+        label: 'Operation',
+        language: 'graphql',
+      },
+      {
+        code: '{}',
+        label: 'Variables',
+        language: 'jsonc',
+      },
+      {
+        code: '{\n  "data": null\n}\n',
+        dividerBefore: true,
+        label: 'Response',
+        language: 'jsonc',
+      },
+      {
+        code: '{\n  "errors": [\n    {\n      "message": "Not found"\n    }\n  ]\n}\n',
+        label: 'Error',
+        language: 'jsonc',
+      },
+    ],
+    initialIndex: 1,
+  },
+  parameters: {
+    docs: {
+      source: {
+        type: 'code',
+      },
+    },
+  },
+};
+
 export const Bash: Story = {
   args: {
     language: 'bash',
