@@ -83,27 +83,20 @@ export const CodeBlock = ({
     <Stack space="small">
       <ScrollableInline whiteSpace="nowrap">
         <Box display="flex" justifyContent="spaceBetween">
-          <Box display="flex">
+          <Box display="flex" gap="small">
             {children.map(({ dividerBefore, label }, labelIndex) =>
               label ? (
                 <Fragment key={label}>
                   {dividerBefore && labelIndex > firstVisibleIndex ? (
                     <Box
                       aria-hidden="true"
+                      className={styles.divider}
                       component="span"
-                      display="flex"
-                      paddingLeft="small"
-                    >
-                      <Box className={styles.divider} component="span" />
-                    </Box>
+                      flexShrink={0}
+                    />
                   ) : null}
 
-                  <Box
-                    component="span"
-                    paddingLeft={
-                      labelIndex === firstVisibleIndex ? undefined : 'small'
-                    }
-                  >
+                  <Box component="span">
                     <Text
                       size="small"
                       tone={

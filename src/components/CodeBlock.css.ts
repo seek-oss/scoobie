@@ -3,8 +3,6 @@ import { colorModeStyle, vars } from 'braid-design-system/css';
 
 export const divider = style([
   {
-    display: 'block',
-    height: '100%',
     width: vars.borderWidth.standard,
   },
   colorModeStyle({
