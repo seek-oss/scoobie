@@ -2,6 +2,11 @@ import { displayLanguage, prismLanguage } from '../../private/prismUtils';
 
 export interface CodeChildProps {
   code: string;
+  /**
+   * Render a vertical divider before this tab to visually separate tab groups.
+   * Ignored for the first visible tab.
+   */
+  dividerBefore?: boolean;
   label?: string;
   language?: string;
 }
@@ -18,9 +23,7 @@ const withLabels = <T extends CodeChildProps>(
     label: labels[index],
   }));
 
-interface CodeChildWithLanguage {
-  code: string;
-  label?: string;
+interface CodeChildWithLanguage extends CodeChildProps {
   language: string;
 }
 
@@ -137,6 +140,7 @@ export const normaliseChildren = (
 ) => {
   const children = rawChildren.map((child) => ({
     code: trim ? child.code.trim() : child.code,
+    ...(child.dividerBefore ? { dividerBefore: true } : {}),
     label: child.label,
     language: prismLanguage(child.language),
   }));

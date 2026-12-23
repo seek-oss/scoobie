@@ -1,6 +1,6 @@
 import { Box, Stack, Text, TextLinkButton } from 'braid-design-system';
 import { parse } from 'jsonc-parser';
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 
 import { ScrollableInline } from '../private/ScrollableInline';
 
@@ -8,6 +8,8 @@ import { type CodeChildProps, normaliseChildren } from './CodeBlock/CodeChild';
 import { GraphQLPlaygroundAction } from './CodeBlock/GraphQLPlaygroundAction';
 import { CodeContainer } from './CodeContainer';
 import { CopyableText } from './CopyableText';
+
+import * as styles from './CodeBlock.css';
 
 interface Props {
   children: readonly CodeChildProps[] | string;
@@ -75,36 +77,47 @@ export const CodeBlock = ({
       </Box>
     ) : undefined;
 
+  const firstVisibleIndex = children.findIndex((c) => Boolean(c.label));
+
   return (
     <Stack space="small">
       <ScrollableInline whiteSpace="nowrap">
         <Box display="flex" justifyContent="spaceBetween">
-          <Box display="flex">
-            {children.map(({ label }, labelIndex) =>
+          <Box display="flex" gap="small">
+            {children.map(({ dividerBefore, label }, labelIndex) =>
               label ? (
-                <Box
-                  component="span"
-                  key={label}
-                  paddingLeft={labelIndex === 0 ? undefined : 'small'}
-                >
-                  <Text
-                    size="small"
-                    tone={index.value === labelIndex ? 'secondary' : undefined}
-                    weight="medium"
-                  >
-                    {children.length === 1 || index.value === labelIndex ? (
-                      label
-                    ) : (
-                      <TextLinkButton
-                        onClick={() =>
-                          setIndex({ dirty: true, value: labelIndex })
-                        }
-                      >
-                        {label}
-                      </TextLinkButton>
-                    )}
-                  </Text>
-                </Box>
+                <Fragment key={label}>
+                  {dividerBefore && labelIndex > firstVisibleIndex ? (
+                    <Box
+                      aria-hidden="true"
+                      className={styles.divider}
+                      component="span"
+                      flexShrink={0}
+                    />
+                  ) : null}
+
+                  <Box component="span">
+                    <Text
+                      size="small"
+                      tone={
+                        index.value === labelIndex ? 'secondary' : undefined
+                      }
+                      weight="medium"
+                    >
+                      {children.length === 1 || index.value === labelIndex ? (
+                        label
+                      ) : (
+                        <TextLinkButton
+                          onClick={() =>
+                            setIndex({ dirty: true, value: labelIndex })
+                          }
+                        >
+                          {label}
+                        </TextLinkButton>
+                      )}
+                    </Text>
+                  </Box>
+                </Fragment>
               ) : null,
             )}
           </Box>

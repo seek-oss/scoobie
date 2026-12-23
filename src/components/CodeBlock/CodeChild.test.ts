@@ -264,4 +264,47 @@ describe('normaliseChildren', () => {
         },
       ]
     `));
+
+  it('preserves dividerBefore when enabled', () =>
+    expect(
+      normaliseChildren(
+        [
+          {
+            code: '1',
+            language: 'graphql',
+            dividerBefore: false,
+          },
+          {
+            code: '2',
+            language: 'json',
+          },
+          {
+            code: '3',
+            language: 'json',
+            dividerBefore: true,
+          },
+        ],
+
+        true,
+      ),
+    ).toMatchInlineSnapshot(`
+      [
+        {
+          "code": "1",
+          "label": "Query",
+          "language": "graphql",
+        },
+        {
+          "code": "2",
+          "label": "Variables",
+          "language": "json",
+        },
+        {
+          "code": "3",
+          "dividerBefore": true,
+          "label": "Result",
+          "language": "json",
+        },
+      ]
+    `));
 });
