@@ -1,5 +1,11 @@
 # scoobie
 
+## 23.1.0
+
+### Minor Changes
+
+- **CodeBlock:** Add `dividerBefore` option to code block tabs to visually separate tab groups ([#1009](https://github.com/seek-oss/scoobie/pull/1009) [`f38474b`](https://github.com/seek-oss/scoobie/commit/f38474bf6bfefd2c169160f0125568612c010c2e))
+
 ## 23.0.0
 
 ### Major Changes
