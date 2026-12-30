@@ -50,7 +50,6 @@ export default {
   globalTypes: {
     colorMode: {
       description: 'Color mode to use',
-      defaultValue: 'lightMode',
       toolbar: {
         title: 'Color mode',
         icon: 'contrast',
@@ -59,13 +58,16 @@ export default {
     },
     codeTheme: {
       description: 'Code theme to use',
-      defaultValue: 'github',
       toolbar: {
         title: 'Code theme',
         icon: 'contrast',
         items: Object.keys(codeThemes),
       },
     },
+  },
+  initialGlobals: {
+    colorMode: 'lightMode',
+    codeTheme: 'github',
   },
   decorators: [
     ...delayDecorators,
