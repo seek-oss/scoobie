@@ -179,6 +179,8 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+pnpmfileChecksum: sha256-sgf3mWF3vBYAks8OUHvDjQHRELTLgWgKZLRqmIFcrP8=
+
 patchedDependencies:
   '@loki/browser': e4ab87b9e6e1578bfbd4d6bb08efa57d736a395262f7110f6fad5c122ced1be2
 
